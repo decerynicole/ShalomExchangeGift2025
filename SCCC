@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Santa Shalom Exchange 2025</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f7fb;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    p {
+      text-align: center;
+      color: #555;
+    }
+    select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #27ae60;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #219150;
+    }
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    .note {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎁 Secret Santa Shalom Exchange 2025</h1>
+    <p>Gift Worth: <strong>₱300</strong></p>
+
+    <label for="giver">Select Your Name:</label>
+    <select id="giver">
+      <option value="">-- Choose your name --</option>
+    </select>
+
+    <button onclick="drawName()">Draw My Secret Santa 🎄</button>
+
+    <div class="result" id="result"></div>
+    <div class="note">Keep it secret 🤫 and spread love this Christmas!</div>
+  </div>
+
+  <script>
+    const participants = [
+      'Jing',
+      'Ptr Rob',
+      'Mario',
+      'Calvin',
+      'Pas Mike',
+      'Eunika',
+      'Gela',
+      'Lyka',
+      'Jadah',
+      'Gary',
+      'Gerald',
+      'Elijah',
+      'Bea',
+      'Lola Leng',
+      'Lolo Lito'
+    ];
+
+    const rules = {
+      'Mario': ['Lola Leng'],
+      'Jing': participants.filter(p => p === 'Lola Leng' || p === 'Lolo Lito'),
+      'Calvin': participants.filter(p => p === 'Lola Leng' || p === 'Lolo Lito')
+    };
+
+    const assigned = {};
+
+    const giverSelect = document.getElementById('giver');
+    participants.forEach(name => {
+      const option = document.createElement('option');
+      option.value = name;
+      option.textContent = name;
+      giverSelect.appendChild(option);
+    });
+
+    function drawName() {
+      const giver = giverSelect.value;
+      if (!giver) {
+        alert('Please select your name first.');
+        return;
+      }
+
+      if (assigned[giver]) {
+        document.getElementById('result').innerText = `🎁 You already picked: ${assigned[giver]}`;
+        return;
+      }
+
+      let possible = participants.filter(p => p !== giver && !Object.values(assigned).includes(p));
+
+      // Exclude Lola Leng from everyone except Mario
+      if (giver !== 'Mario') {
+        possible = possible.filter(p => p !== 'Lola Leng');
+      }
+
+      // Apply specific rules
+      if (rules[giver]) {
+        possible = possible.filter(p => !rules[giver].includes(p));
+      }
+
+      // Force Mario to pick Lola Leng
+      if (giver === 'Mario') {
+        assigned[giver] = 'Lola Leng';
+        document.getElementById('result').innerText = '🎄 Your Secret Santa is: Lola Leng 🎁';
+        return;
+      }
+
+      if (possible.length === 0) {
+        document.getElementById('result').innerText = '⚠️ No available names left. Please contact the organizer.';
+        return;
+      }
+
+      const pick = possible[Math.floor(Math.random() * possible.length)];
+      assigned[giver] = pick;
+      document.getElementById('result').innerText = `🎄 Your Secret Santa is: ${pick} 🎁`;
+    }
+  </script>
+</body>
+</html>
